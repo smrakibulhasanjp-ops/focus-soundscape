@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Soundscape — 0 KB Procedural Web Audio Mixer &amp; Focus Timer</title>
+  <meta name="description" content="Real-time procedural ambient sound mixer &amp; Pomodoro timer synthesized 100% via Web Audio API. Zero audio files, offline-first, shareable mixes via URL hash." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181B'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23FF5E1A'/%3E%3Cpath d='M14 42 Q23 26 32 42 T50 42' fill='none' stroke='%23F4F4F0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="console-shell">
+    <!-- Top Hardware Rail -->
+    <header class="console-header">
+      <div class="brand-block">
+        <div class="speaker-grille" aria-hidden="true"></div>
+        <div class="brand-meta">
+          <div class="brand-title-row">
+            <span class="power-led" id="powerLed" aria-hidden="true"></span>
+            <h1>focus-soundscape</h1>
+            <span class="model-tag">FS-08 · 0 KB DSP</span>
+          </div>
+          <p class="brand-subtitle">Procedural Web Audio synthesizer · zero MP3s · 100% offline</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="hw-btn" id="shareMixBtn" title="Copy shareable mix URL">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 11.5l3-3"/>
+            <path d="M10.5 6.5l1.5-1.5a2.8 2.8 0 0 1 4 4L14.5 10.5"/>
+            <path d="M9.5 13.5L8 15a2.8 2.8 0 0 1-4-4l1.5-1.5"/>
+          </svg>
+          <span>Share Mix</span>
+        </button>
+
+        <button type="button" class="hw-btn" id="themeToggleBtn" title="Toggle Matte Charcoal / Braun Light (D)">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="4"/>
+            <path d="M10 2v2M10 16v2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M2 10h2M16 10h2M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/>
+          </svg>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Shared URL Notice Banner (shown when restored from #mix=...) -->
+    <div class="notice-banner" id="hashNotice" hidden>
+      <div class="notice-dot"></div>
+      <span id="hashNoticeText">Mix restored from link. Press Space or Play to begin synthesis.</span>
+      <button type="button" class="notice-play-btn" id="hashNoticePlayBtn">Play Mix</button>
+    </div>
+
+    <!-- Main Two-Column Hardware Layout -->
+    <main class="console-grid">
+      <!-- Left Column: Transport, Oscilloscope, Presets, 8-Channel Mixer -->
+      <div class="mixer-column">
+        <!-- Master Deck -->
+        <section class="panel master-deck" aria-label="Master audio controls and visualizer">
+          <div class="master-controls">
+            <div class="transport-group">
+              <button type="button" class="play-btn" id="playToggleBtn" aria-pressed="false">
+                <span class="play-led" aria-hidden="true"></span>
+                <svg class="icon-play" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M6 4.5l10 5.5-10 5.5V4.5z"/>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <rect x="5" y="4.5" width="3.5" height="11" rx="0.8"/>
+                  <rect x="11.5" y="4.5" width="3.5" height="11" rx="0.8"/>
+                </svg>
+                <span id="playBtnText">PLAY</span>
+              </button>
+
+              <button type="button" class="hw-btn icon-only" id="muteToggleBtn" aria-pressed="false" title="Mute / Unmute (M)">
+                <svg class="icon-vol" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 8v4h3.5L11 15.5v-11L6.5 8H3z"/>
+                  <path d="M14 7.5a3.8 3.8 0 0 1 0 5"/>
+                  <path d="M16.4 5.2a7 7 0 0 1 0 9.6"/>
+                </svg>
+                <svg class="icon-muted" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 8v4h3.5L11 15.5v-11L6.5 8H3z"/>
+                  <path d="M14 8l4 4M18 8l-4 4"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="master-fader-wrap">
+              <div class="control-label-row">
+                <label for="masterVolume" class="micro-label">MASTER GAIN</label>
+                <span class="mono-val" id="masterVolumeVal">78%</span>
+              </div>
+              <input type="range" id="masterVolume" class="hw-slider" min="0" max="100" value="78" aria-label="Master volume" />
+            </div>
+
+            <div class="sleep-control">
+              <div class="control-label-row">
+                <span class="micro-label">SLEEP FADE</span>
+                <span class="mono-val accent-text" id="sleepCountdown">OFF</span>
+              </div>
+              <div class="seg-group" role="group" aria-label="Sleep fade-out timer">
+                <button type="button" class="seg-btn active" data-sleep="0">Off</button>
+                <button type="button" class="seg-btn" data-sleep="15">15m</button>
+                <button type="button" class="seg-btn" data-sleep="30">30m</button>
+                <button type="button" class="seg-btn" data-sleep="60">60m</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recessed OLED Oscilloscope -->
+          <div class="scope-bezel">
+            <div class="scope-overlay-top">
+              <span class="scope-meta" id="scopeStatus">STANDBY · 0 ACTIVE CH</span>
+              <div class="scope-mode-toggle" role="group" aria-label="Visualizer mode">
+                <button type="button" class="scope-pill active" data-viz="wave">WAVE</button>
+                <button type="button" class="scope-pill" data-viz="bars">SPECTRUM</button>
+              </div>
+            </div>
+            <canvas id="visualizerCanvas" width="760" height="92" aria-label="Live audio oscilloscope"></canvas>
+          </div>
+        </section>
+
+        <!-- Presets Bank -->
+        <section class="panel presets-panel" aria-label="Soundscape presets">
+          <div class="panel-header-row">
+            <span class="section-label">PRESET MEMORY</span>
+            <div class="preset-actions">
+              <button type="button" class="hw-btn sm" id="savePresetBtn" title="Save current mix locally">+ Save Mix</button>
+              <button type="button" class="hw-btn sm ghost" id="zeroAllBtn" title="Reset all faders (R)">Zero All</button>
+            </div>
+          </div>
+
+          <div class="preset-grid" id="builtinPresets"></div>
+          <div class="custom-presets-row" id="customPresetsWrap" hidden>
+            <span class="micro-label">SAVED</span>
+            <div class="custom-presets-list" id="customPresetsList"></div>
+          </div>
+        </section>
+
+        <!-- 8-Channel Procedural Mixer -->
+        <section class="panel mixer-panel" aria-label="8-Channel Procedural Sound Mixer">
+          <div class="panel-header-row">
+            <span class="section-label">SYNTHESIS CHANNELS · CH 01–08</span>
+            <span class="micro-label">CLICK CHANNEL LED TO TOGGLE</span>
+          </div>
+          <div class="channels-grid" id="channelsGrid"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Focus / Pomodoro Timer + Shortcuts -->
+      <aside class="side-column">
+        <section class="panel timer-panel" aria-label="Focus Pomodoro Timer">
+          <div class="panel-header-row">
+            <span class="section-label">FOCUS CHRONOMETER</span>
+            <span class="mono-val" id="sessionCounter">SESSION 01</span>
+          </div>
+
+          <div class="timer-modes" role="group" aria-label="Timer presets">
+            <button type="button" class="mode-btn active" data-minutes="25" data-label="FOCUS">25m Focus</button>
+            <button type="button" class="mode-btn" data-minutes="5" data-label="BREAK">5m Break</button>
+            <button type="button" class="mode-btn" data-minutes="50" data-label="DEEP WORK">50m Deep</button>
+            <button type="button" class="mode-btn" data-minutes="custom" data-label="CUSTOM">Custom</button>
+          </div>
+
+          <div class="custom-minutes-row" id="customMinutesRow" hidden>
+            <label for="customMinutesInput" class="micro-label">DURATION (MIN)</label>
+            <div class="custom-input-group">
+              <input type="number" id="customMinutesInput" min="1" max="180" value="35" />
+              <button type="button" class="hw-btn sm" id="applyCustomMinutesBtn">Set</button>
+            </div>
+          </div>
+
+          <!-- Circular Progress Dial -->
+          <div class="dial-wrap">
+            <svg class="timer-ring" viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
+              <circle class="ring-track" cx="110" cy="110" r="94" />
+              <circle class="ring-ticks" cx="110" cy="110" r="82" />
+              <circle class="ring-progress" id="timerRingProgress" cx="110" cy="110" r="94" />
+            </svg>
+            <div class="dial-center">
+              <span class="dial-phase" id="timerPhaseLabel">FOCUS</span>
+              <span class="dial-time" id="timerDisplay">25:00</span>
+              <span class="dial-sub" id="timerStatusText">READY</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" class="primary-action-btn" id="timerStartBtn">Start Timer</button>
+            <button type="button" class="hw-btn" id="timerResetBtn">Reset</button>
+          </div>
+
+          <div class="timer-options">
+            <label class="hw-toggle-row">
+              <input type="checkbox" id="chimeEnabledToggle" checked />
+              <span>Tibetan singing bowl chime</span>
+            </label>
+            <label class="hw-toggle-row">
+              <input type="checkbox" id="syncAudioToggle" checked />
+              <span>Auto-play soundscape with timer</span>
+            </label>
+            <button type="button" class="hw-btn sm full-width" id="testChimeBtn">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 11a6 6 0 0 0 12 0H4z"/>
+                <path d="M7 17h6M10 3v3"/>
+              </svg>
+              <span>Preview Singing Bowl</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Hardware Legend / Keyboard Shortcuts -->
+        <section class="panel shortcuts-panel" aria-label="Keyboard shortcuts">
+          <div class="panel-header-row">
+            <span class="section-label">CONSOLE SHORTCUTS</span>
+            <span class="micro-label">ZERO LATENCY</span>
+          </div>
+          <ul class="shortcut-list">
+            <li><kbd>Space</kbd><span>Play / Pause Audio</span></li>
+            <li><kbd>M</kbd><span>Master Mute</span></li>
+            <li><kbd>1</kbd>–<kbd>6</kbd><span>Load Preset 1–6</span></li>
+            <li><kbd>T</kbd><span>Start / Pause Timer</span></li>
+            <li><kbd>R</kbd><span>Zero All Faders</span></li>
+            <li><kbd>D</kbd><span>Toggle Dark / Light</span></li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Save Custom Preset Modal -->
+    <div class="modal-backdrop" id="saveModal" hidden role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+      <div class="modal-card">
+        <h2 id="saveModalTitle">Save Custom Mix</h2>
+        <p class="modal-desc">Stored locally in your browser. Zero accounts, zero cloud.</p>
+        <form id="savePresetForm">
+          <label for="presetNameInput" class="micro-label">PRESET NAME</label>
+          <input type="text" id="presetNameInput" maxlength="28" placeholder="e.g. Late Night Rust" required />
+          <div class="modal-actions">
+            <button type="button" class="hw-btn" id="cancelSaveModalBtn">Cancel</button>
+            <button type="submit" class="primary-action-btn sm">Save Preset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./audio-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

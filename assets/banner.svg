@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Focus Soundscape — Procedural Web Audio Synthesizer">
+  <defs>
+    <linearGradient id="chassisGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222225"/>
+      <stop offset="100%" stop-color="#151518"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B2B30"/>
+      <stop offset="100%" stop-color="#1E1E22"/>
+    </linearGradient>
+    <linearGradient id="aluGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5E5E0"/>
+      <stop offset="50%" stop-color="#C8C6BF"/>
+      <stop offset="100%" stop-color="#9E9C94"/>
+    </linearGradient>
+    <linearGradient id="orangeGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF5E1A" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FF5E1A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FF8C42" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ledHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF5E1A" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#FF5E1A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FF5E1A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="speakerGrille" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1.5" fill="#101012"/>
+      <circle cx="5" cy="5.4" r="1.5" fill="#323238" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Matte Charcoal Chassis -->
+  <rect width="1200" height="400" rx="18" fill="url(#chassisGrad)"/>
+  <rect x="14" y="14" width="1172" height="372" rx="12" fill="none" stroke="#34343A" stroke-width="1.5"/>
+
+  <!-- Top Hardware Rail -->
+  <line x1="42" y1="62" x2="1158" y2="62" stroke="#2F2F35" stroke-width="1"/>
+  <circle cx="56" cy="39" r="5" fill="#FF5E1A"/>
+  <circle cx="56" cy="39" r="13" fill="url(#ledHalo)"/>
+  <text x="76" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2.6" fill="#A1A1AA" font-weight="600">FS-08 // PROCEDURAL AMBIENT SYNTHESIZER</text>
+  <text x="1156" y="44" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2" fill="#71717A">0 KB AUDIO FILES · WEB AUDIO DSP · OFFLINE</text>
+
+  <!-- Left Section: Speaker Grille + Title -->
+  <rect x="42" y="88" width="166" height="266" rx="8" fill="#1A1A1E" stroke="#2E2E34" stroke-width="1"/>
+  <rect x="54" y="100" width="142" height="242" rx="4" fill="url(#speakerGrille)"/>
+
+  <!-- Main Brand Typography -->
+  <g transform="translate(242, 110)">
+    <text x="0" y="34" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.5" fill="#F4F4F0">focus-soundscape</text>
+    <text x="2" y="68" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#A1A1AA" font-weight="400">Real-time procedural ambient mixer &amp; focus timer in pure Web Audio DSP.</text>
+
+    <!-- Recessed Oscilloscope Window -->
+    <rect x="0" y="96" width="446" height="106" rx="8" fill="#101113" stroke="#303036" stroke-width="1.5"/>
+    <!-- Subtle Grid -->
+    <line x1="16" y1="149" x2="430" y2="149" stroke="#232428" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="112" y1="108" x2="112" y2="190" stroke="#1D1E22" stroke-width="1"/>
+    <line x1="223" y1="108" x2="223" y2="190" stroke="#1D1E22" stroke-width="1"/>
+    <line x1="334" y1="108" x2="334" y2="190" stroke="#1D1E22" stroke-width="1"/>
+    <!-- Harmonic Waveform -->
+    <path d="M 18 149 C 42 149, 54 118, 76 118 C 98 118, 108 176, 130 176 C 152 176, 162 126, 184 126 C 206 126, 218 168, 240 168 C 262 168, 274 114, 296 114 C 318 114, 328 182, 350 182 C 372 182, 384 134, 404 134 C 416 134, 422 149, 430 149"
+          fill="none" stroke="#FF5E1A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 18 149 C 46 149, 64 134, 92 134 C 120 134, 136 164, 166 164 C 196 164, 214 132, 244 132 C 274 132, 294 166, 324 166 C 354 166, 376 138, 402 138 C 416 138, 424 149, 430 149"
+          fill="none" stroke="#E5E5E0" stroke-width="1.2" stroke-opacity="0.4" stroke-linecap="round"/>
+    <text x="16" y="116" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#71717A" letter-spacing="1.2">OSC OUT · 48kHz FLOAT32</text>
+    <text x="430" y="116" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#FF5E1A" letter-spacing="1.2">40Hz GAMMA</text>
+
+    <!-- Spec Pills -->
+    <g transform="translate(0, 222)" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" letter-spacing="0.8">
+      <rect x="0" y="0" width="124" height="26" rx="4" fill="#25252A" stroke="#36363D"/>
+      <text x="62" y="17" text-anchor="middle" fill="#D4D4D8">8 DSP CHANNELS</text>
+
+      <rect x="136" y="0" width="142" height="26" rx="4" fill="#25252A" stroke="#36363D"/>
+      <text x="207" y="17" text-anchor="middle" fill="#D4D4D8">POMODORO BOWL</text>
+
+      <rect x="290" y="0" width="156" height="26" rx="4" fill="#25252A" stroke="#36363D"/>
+      <text x="368" y="17" text-anchor="middle" fill="#D4D4D8">URL HASH PRESETS</text>
+    </g>
+  </g>
+
+  <!-- Right Section: Tactile 8-Channel Fader Bank -->
+  <g transform="translate(724, 88)">
+    <rect x="0" y="0" width="434" height="266" rx="10" fill="url(#panelGrad)" stroke="#383840" stroke-width="1.2"/>
+    <text x="20" y="26" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" letter-spacing="2" fill="#8E8E98">MIXER CONSOLE · CH 01–08</text>
+    <circle cx="410" cy="22" r="3.5" fill="#22C55E"/>
+
+    <!-- Fader Channels -->
+    <!-- Helper positions: x = 34, 84, 134, 184, 234, 284, 334, 384 -->
+    <!-- CH 1: BRN (active high) -->
+    <g transform="translate(36, 46)">
+      <circle cx="8" cy="0" r="3" fill="#FF5E1A"/>
+      <rect x="6" y="16" width="4" height="156" rx="2" fill="#101013"/>
+      <rect x="6" y="72" width="4" height="100" rx="2" fill="#FF5E1A" opacity="0.75"/>
+      <rect x="-4" y="64" width="24" height="18" rx="3" fill="url(#aluGrad)" stroke="#111" stroke-width="1"/>
+      <line x1="-1" y1="73" x2="17" y2="73" stroke="#18181B" stroke-width="1.8"/>
+      <text x="8" y="194" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">BRN</text>
+    </g>
+    <!-- CH 2: PNK -->
+    <g transform="translate(86, 46)">
+      <circle cx="8" cy="0" r="3" fill="#3F3F46"/>
+      <rect x="6" y="16" width="4" height="156" rx="2" fill="#101013"/>
+      <rect x="-4" y="146" width="24" height="18" rx="3" fill="url(#aluGrad)" stroke="#111" stroke-width="1"/>
+      <line x1="-1" y1="155" x2="17" y2="155" stroke="#18181B" stroke-width="1.8"/>
+      <text x="8" y="194" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#71717A">PNK</text>
+    </g>
+    <!-- CH 3: RAN (active mid-high) -->
+    <g transform="translate(136, 46)">
+      <circle cx="8" cy="0" r="3" fill="#FF5E1A"/>
+      <rect x="6" y="16" width="4" height="156" rx="2" fill="#101013"/>
+      <rect x="6" y="54" width="4" height="118" rx="2" fill="#FF5E1A" opacity="0.75"/>
+      <rect x="-4" y="46" width="24" height="18" rx="3" fill="url(#aluGrad)" stroke="#111" stroke-width="1"/>
+      <line x1="-1" y1="55" x2="17" y2="55" stroke="#18181B" stroke-width="1.8"/>
+      <text x="8" y="194" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">RAN</text>
+    </g>
+    <!-- CH 4: OCN -->
+    <g transform="translate(186, 46)">
+      <circle cx="8" cy="0" r="3" fill="#3F3F46"/>
+      <rect x="6" y="16" width="4" height="156" rx="2" fill="#101013"/>
+      <rect x="-4" y="138" width="24" height="18" rx="3" fill="url(#aluGrad)" stroke="#111" stroke-width="1"/>
+      <line x1="-1" y1="147" x2="17" y2="147" stroke="#18181B" stroke-width="1.8"/>
+      <text x="8" y="194" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#71717A">OCN</text>
+    </g>
+    <!-- CH 5: FIR (active mid) -->
+    <g transform="translate(236, 46)">
+      <circle cx="8" cy="0" r="3" fill="#FF5E1A"/>
+      <rect x="6" y="16" width="4" height="156" rx="2" fill="#101013"/>
+      <rect x="6" y="102" width="4" height="70" rx="2" fill="#FF5E1A" opacity="0.75"/>
+      <rect x="-4" y="94" width="24" height="18" rx="3" fill="url(#aluGrad)" stroke="#111" stroke-width="1"/>
+      <line x1="-1" y1="103" x2="17" y2="103" stroke="#18181B" stroke-width="1.8"/>
+      <text x="8" y="194" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">FIR</text>
+    </g>
+    <!-- CH 6: WND (active low) -->
+    <g transform="translate(286, 46)">
+      <circle cx="8" cy="0" r="3" fill="#FF5E1A"/>
+      <rect x="6" y="16" width="4" height="156" rx="2" fill="#101013"/>
+      <rect x="6" y="124" width="4" height="48" rx="2" fill="#FF5E1A" opacity="0.75"/>
+      <rect x="-4" y="116" width="24" height="18" rx="3" fill="url(#aluGrad)" stroke="#111" stroke-width="1"/>
+      <line x1="-1" y1="125" x2="17" y2="125" stroke="#18181B" stroke-width="1.8"/>
+      <text x="8" y="194" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">WND</text>
+    </g>
+    <!-- CH 7: DRN -->
+    <g transform="translate(336, 46)">
+      <circle cx="8" cy="0" r="3" fill="#3F3F46"/>
+      <rect x="6" y="16" width="4" height="156" rx="2" fill="#101013"/>
+      <rect x="-4" y="148" width="24" height="18" rx="3" fill="url(#aluGrad)" stroke="#111" stroke-width="1"/>
+      <line x1="-1" y1="157" x2="17" y2="157" stroke="#18181B" stroke-width="1.8"/>
+      <text x="8" y="194" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#71717A">DRN</text>
+    </g>
+    <!-- CH 8: BIN (active mid) -->
+    <g transform="translate(386, 46)">
+      <circle cx="8" cy="0" r="3" fill="#FF5E1A"/>
+      <rect x="6" y="16" width="4" height="156" rx="2" fill="#101013"/>
+      <rect x="6" y="92" width="4" height="80" rx="2" fill="#FF5E1A" opacity="0.75"/>
+      <rect x="-4" y="84" width="24" height="18" rx="3" fill="#FF5E1A" stroke="#111" stroke-width="1"/>
+      <line x1="-1" y1="93" x2="17" y2="93" stroke="#FFF" stroke-width="1.8"/>
+      <text x="8" y="194" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#FF8C42">40Hz</text>
+    </g>
+  </g>
+</svg>
